@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package architecture.examples.orders.v1;
+
+option csharp_namespace = "ArchitectureExamples.Grpc";
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message OrderReply {
+  string order_id = 1;
+  string status = 2;
+  string currency = 3;
+  double total = 4;
+}
+
+service Orders {
+  rpc GetOrder(GetOrderRequest) returns (OrderReply);
+}

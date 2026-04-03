@@ -1,0 +1,22 @@
+flowchart LR
+    user[Customer]
+    admin[Support Agent]
+
+    subgraph ecommerce[Online Store System]
+        web[Web App]
+        api[Backend API]
+        worker[Order Worker]
+        db[(Orders DB)]
+    end
+
+    payment[Payment Provider]
+    email[Email Service]
+
+    user --> web
+    admin --> web
+    web --> api
+    api --> db
+    api --> payment
+    api --> email
+    api --> worker
+    worker --> db

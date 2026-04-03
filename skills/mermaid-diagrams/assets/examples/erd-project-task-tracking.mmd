@@ -1,0 +1,25 @@
+erDiagram
+    USER ||--o{ PROJECT : owns
+    PROJECT ||--o{ TASK : contains
+    USER ||--o{ TASK : assigned_to
+
+    USER {
+        uuid id PK
+        string email
+        string display_name
+    }
+
+    PROJECT {
+        uuid id PK
+        uuid owner_id FK
+        string name
+        string visibility
+    }
+
+    TASK {
+        uuid id PK
+        uuid project_id FK
+        uuid assignee_id FK
+        string title
+        string status
+    }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ToolHub MCP Tool Usage"
+  short_description: "Use ToolHub MCP search, metadata, and execution tools correctly."
+  default_prompt: "Use $toolhub-mcp-tool-usage to work through ToolHub's three-tool MCP surface to find tools, inspect metadata, or execute a known tool directly."

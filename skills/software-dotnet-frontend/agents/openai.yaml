@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Skill"
+  short_description: "Design strong Blazor and .NET MAUI interfaces"
+  default_prompt: "Use $frontend-skill to design or refine a visually strong UI in C#, Blazor, or .NET MAUI with restrained composition, clear hierarchy, and tasteful motion."

@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor Customer
+    participant Checkout
+    participant OrderAPI
+    participant Payment
+    participant OrdersDB
+    participant Email
+
+    Customer->>Checkout: Confirm purchase
+    Checkout->>OrderAPI: Create order
+    OrderAPI->>Payment: Authorize payment
+
+    alt Payment approved
+        Payment-->>OrderAPI: Authorization success
+        OrderAPI->>OrdersDB: Save paid order
+        OrderAPI->>Email: Send receipt
+        OrderAPI-->>Checkout: Order confirmed
+        Checkout-->>Customer: Success page
+    else Payment rejected
+        Payment-->>OrderAPI: Authorization failed
+        OrderAPI-->>Checkout: Payment failed
+        Checkout-->>Customer: Retry payment
+    end

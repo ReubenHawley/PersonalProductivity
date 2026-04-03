@@ -1,0 +1,16 @@
+flowchart LR
+    customer[Customer]
+    portal[Web Portal]
+    validate[Validate Request]
+    enrich[Enrich Customer Data]
+    orders[(Orders Store)]
+    crm[(CRM)]
+    notify[Send Confirmation]
+
+    customer -->|order details| portal
+    portal -->|request payload| validate
+    validate -->|valid order| enrich
+    enrich -->|lookup customer profile| crm
+    enrich -->|persist order| orders
+    enrich -->|confirmation event| notify
+    notify -->|email or SMS| customer

@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph experience[Experience Layer]
+        web[Customer Web App]
+        admin[Admin Console]
+    end
+
+    subgraph application[Application Layer]
+        ordering[Ordering Module]
+        billing[Billing Module]
+        catalog[Catalog Module]
+    end
+
+    subgraph platform[Platform Services]
+        auth[Identity Service]
+        events[Event Bus]
+    end
+
+    web --> ordering
+    web --> catalog
+    admin --> catalog
+    ordering --> billing
+    ordering --> auth
+    billing --> events

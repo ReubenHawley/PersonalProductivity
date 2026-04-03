@@ -1,0 +1,22 @@
+classDiagram
+    class User {
+        +UUID id
+        +string email
+        +activate()
+    }
+
+    class Subscription {
+        +UUID id
+        +Plan plan
+        +SubscriptionStatus status
+        +cancel()
+    }
+
+    class Invoice {
+        +UUID id
+        +Money total
+        +markPaid()
+    }
+
+    User "1" --> "0..*" Subscription : owns
+    Subscription "1" --> "0..*" Invoice : generates

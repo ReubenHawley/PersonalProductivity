@@ -1,0 +1,4 @@
+interface:
+  display_name: ".NET Backend"
+  short_description: ".NET backend implementation and review guidance"
+  default_prompt: "Use $software-dotnet-backend for C#/.NET backend service implementation, refactoring, and backend-focused reviews. Use specialized skills for deep NUnit fixture work, NUKE pipelines, or deterministic logging rewrites."
