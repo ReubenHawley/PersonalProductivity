@@ -32,3 +32,34 @@ I assumed the agent list was implicit through files in `agents/`, because the re
 ### Next-Time Rules
 - If a user explicitly asks for a named MCP source, then I will verify that source is actually exposed in the current session before relying on it.
 - If a repo stores agent definitions as files without a manifest, then I will update both the new file and the nearest discoverability surface, such as `README.md`, when adding a new agent.
+
+## qa-engineer-skill-routing - 2026-04-11T17:14:32+02:00
+
+### Situation
+I needed to update the QA engineer agent so it knows when to reference the repo's QA skills instead of relying on generic QA instincts. The repository already had a dedicated `agents/qa-engineer.agent.md` file plus multiple `skills/qa-*` definitions, and there was also a matching local agent file under `/mnt/c/Users/reube/.config/opencode/agents/qa-engineer.md`.
+
+### Task
+I needed to search the QA skills, extract their intended use cases, and encode that routing logic into the QA engineer prompt in a way that is explicit, minimal, and easy to follow during future tasks.
+
+### Action
+I inspected `agents/qa-engineer.agent.md` and the matching local Opencode agent file.
+I enumerated the QA-focused skills under `skills/qa-*` and read their descriptions and "when to use" guidance, including `qa-testing`, `qa-api-testing-contracts`, `qa-debugging`, `qa-observability`, `qa-resilience`, `qa-refactoring`, `qa-docs-coverage`, `qa-agent-testing`, and `qa-analysis`.
+I also checked existing agent-writing style in `agents/scaffolder.agent.md` so the new section would fit the repo's agent conventions.
+I inserted a new `## Skills Reference` section and `### Skill Routing Rules` block into both QA agent files.
+After patching, I noticed mixed line endings and normalized both QA agent files back to CRLF to match the existing repo file format.
+
+### Result
+The QA engineer agent now has an explicit routing table for every QA skill in the repo plus a small set of pairing rules. The prompt now makes `qa-testing` the default entry point, distinguishes specialist triggers like contracts, resilience, observability, debugging, docs coverage, and agent evaluation, and warns against loading every QA skill by default.
+
+### Reflection
+I assumed the repo copy and the Opencode copy of the QA agent should stay aligned because they were identical and both were open in the working context. That was the right call here. I also hit a practical formatting issue: `apply_patch` introduced mixed line endings into CRLF files, so checking file encoding after edits is worth doing when agent or markdown files come from a Windows-oriented workspace.
+
+### State & Artifacts
+- Files changed: `agents/qa-engineer.agent.md`, `reflections.md`, `/mnt/c/Users/reube/.config/opencode/agents/qa-engineer.md`
+- Commands run: `find`, `grep`, `sed`, `file`, `git diff --ignore-cr-at-eol`, `date`, `perl`
+- Links/IDs (PRs, tickets, runs): none
+- Outputs produced: QA skill routing section in both QA agent files
+
+### Next-Time Rules
+- If an agent prompt needs to route to repo-local skills, then I will search `skills/` first and encode the routing table explicitly instead of leaving it implicit.
+- If I patch CRLF markdown files in this workspace, then I will verify and normalize line endings before I finish.
